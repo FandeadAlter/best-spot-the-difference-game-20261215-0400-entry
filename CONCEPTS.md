@@ -54,3 +54,17 @@ countdown timer, stars, keyboard crosshair + mouse, WebAudio chimes with
 mute, pause, title with scene cards, scene-complete story recap, final win
 screen. The lantern idea from #9 survives only as decoration (string bulbs),
 never darkening the panels — legibility wins.
+
+## Revision — screenshot caps (2026-12-15 afternoon)
+
+Kit check failed `screenshot_caps`: the four screenshots were 1600x900, over
+the 1280 long-side cap (RULES.txt: long side at most 1280, short side at
+least 480, at most 256 KiB each). Fixed by genuinely re-rendering, not
+downscaling: served the game locally and captured each `?shot=` staging
+(warung / pasar / pelabuhan / hint, waiting for `window.__shotReady`) in
+headless Chromium at a 1280x720 viewport, JPEG quality 92. The canvas is
+1600x900 internally and scales to fit, so 1280x720 is an exact full-bleed
+render. All four are now 1280x720 and under 256 KiB; the cover still shows
+the side-by-side BEFORE/AFTER panels, numbered markers on found differences,
+several unfound, and the "5 DIFFERENCES STILL TO FIND" remaining counter.
+shots.json declares no dimensions, so it needed no change.
